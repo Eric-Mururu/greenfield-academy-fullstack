@@ -1,0 +1,93 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Greenfield Academy') }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+  :root {
+    --gf-navy: #0f2544;
+    --gf-navy-dark: #09182e;
+    --gf-gold: #e0a82e;
+    --gf-gold-hover: #c9931f;
+  }
+
+  #header {
+    background-color: var(--gf-navy);
+    color: #ffffff;
+    border-bottom: 3px solid var(--gf-gold);
+  }
+
+  #header a:link,
+  #header a:visited {
+    color: #ffffff;
+  }
+
+  #header a:hover {
+    color: var(--gf-gold);
+  }
+
+  #site-name {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  div.breadcrumbs {
+    background-color: var(--gf-navy-dark);
+    color: #e2e8f0;
+  }
+
+  .module h2,
+  .module caption,
+  .inline-group h2 {
+    background-color: var(--gf-navy);
+    color: #ffffff;
+  }
+
+  .button,
+  input[type=submit],
+  input[type=button],
+  .submit-row input,
+  a.button {
+    background-color: var(--gf-navy);
+    color: #ffffff;
+  }
+
+  .button:hover,
+  input[type=submit]:hover,
+  input[type=button]:hover {
+    background-color: var(--gf-navy-dark);
+  }
+
+  .button.default,
+  input[type=submit].default {
+    background-color: var(--gf-gold);
+    color: var(--gf-navy-dark);
+    font-weight: 700;
+  }
+
+  .button.default:hover,
+  input[type=submit].default:hover {
+    background-color: var(--gf-gold-hover);
+  }
+
+  a:link,
+  a:visited {
+    color: var(--gf-navy);
+  }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <span style="color: #e0a82e; margin-right: 6px;">&#9670;</span>
+    GREENFIELD ACADEMY
+  </a>
+</div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
