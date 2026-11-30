@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication
+from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication, Program,Announcement
 
 
 class NewsletterSubscriberSerializer(serializers.ModelSerializer):
@@ -42,3 +42,30 @@ class AdmissionApplicationSerializer(serializers.ModelSerializer):
             'submitted_at',
         ]
         read_only_fields = ['id', 'status', 'submitted_at']
+
+
+class ProgramSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Program
+        fields = [
+            'id',
+            'title',
+            'description',
+            'age_group',
+            'image_url',
+            'order',
+        ]
+class AnnouncementSerializer(serializers.ModelSerializer):
+    category_display = serializers.CharField(source='get_category_display', read_only=True)
+
+    class Meta:
+        model = Announcement
+        fields = [
+            'id',
+            'title',
+            'summary',
+            'category',
+            'category_display',
+            'event_date',
+            'published_at',
+        ]

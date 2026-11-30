@@ -29,9 +29,6 @@ class ContactMessage(models.Model):
         return f"{self.subject} - {self.full_name}"
     
 
-from django.db import models
-
-
 class AdmissionApplication(models.Model):
     class ApplicationStatus(models.TextChoices):
         PENDING = 'pending', 'Pending'
@@ -61,3 +58,41 @@ class AdmissionApplication(models.Model):
 
     def __str__(self):
         return f"{self.student_full_name} - {self.grade_applying_for} ({self.get_status_display()})"
+
+
+class Program(models.Model):
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+    age_group = models.CharField(max_length=80)
+    image_url = models.URLField(max_length=500)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.title
+
+
+class Announcement(models.Model):
+    class Category(models.TextChoices):
+        NEWS = 'news', 'News'
+        EVENT = 'event', 'Event'
+
+    title = models.CharField(max_length=160)
+    summary = models.TextField()
+    category = models.CharField(
+        max_length=20,
+        choices=Category.choices,
+        default=Category.NEWS,
+    )
+    event_date = models.DateField(null=True, blank=True)
+    is_published = models.BooleanField(default=True)
+    published_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-published_at']
+
+    def __str__(self):
+        return f"[{self.get_category_display()}] {self.title}"    

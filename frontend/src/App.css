@@ -726,3 +726,82 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+/* Announcements & Events Section */
+.announcements-section {
+  background-color: var(--cream);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.announcements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.announcement-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.announcement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 37, 68, 0.08);
+}
+
+.announcement-card.event {
+  border-top-color: var(--gold);
+}
+
+.announcement-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.announcement-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: rgba(15, 37, 68, 0.08);
+  color: var(--navy);
+}
+
+.announcement-card.event .announcement-badge {
+  background-color: rgba(224, 168, 46, 0.16);
+  color: #8a6108;
+}
+
+.announcement-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.announcement-card h3 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.announcement-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

@@ -1,11 +1,13 @@
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication
+from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication, Program,Announcement
 from .serializers import (
     NewsletterSubscriberSerializer,
     ContactMessageSerializer,
     AdmissionApplicationSerializer,
+    ProgramSerializer,
+    AnnouncementSerializer,
 )
 
 
@@ -69,4 +71,28 @@ class AdmissionApplicationCreateView(APIView):
                 "errors": serializer.errors,
             },
             status=status.HTTP_400_BAD_REQUEST,
+        )
+
+
+class ProgramListView(APIView):
+    def get(self, request):
+        programs = Program.objects.filter(is_active=True)
+        serializer = ProgramSerializer(programs, many=True)
+        return Response(
+            {
+                "message": "Programs retrieved successfully.",
+                "data": serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
+class AnnouncementListView(APIView):
+    def get(self, request):
+        announcements = Announcement.objects.filter(is_published=True)
+        serializer = AnnouncementSerializer(announcements, many=True)
+        return Response(
+            {
+                "message": "Announcements retrieved successfully.",
+                "data": serializer.data,
+            },
+            status=status.HTTP_200_OK,
         )

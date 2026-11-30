@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -8,9 +9,84 @@ import {
   School,
   Trophy,
   ArrowRight,
+  Calendar,
 } from 'lucide-react';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api';
+
+function formatDisplayDate(dateString) {
+  if (!dateString) return '';
+  const parsed = new Date(dateString);
+  if (Number.isNaN(parsed.getTime())) return dateString;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 export default function Home() {
+  const [programs, setPrograms] = useState([]);
+  const [loadingPrograms, setLoadingPrograms] = useState(true);
+  const [programsError, setProgramsError] = useState('');
+
+  const [announcements, setAnnouncements] = useState([]);
+  const [loadingAnnouncements, setLoadingAnnouncements] = useState(true);
+  const [announcementsError, setAnnouncementsError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchPrograms() {
+      try {
+        const response = await fetch(`${API_BASE}/programs/`);
+        if (!response.ok) {
+          throw new Error('Failed to load programs');
+        }
+        const payload = await response.json();
+        if (isMounted) {
+          setPrograms(Array.isArray(payload.data) ? payload.data : []);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setProgramsError('Unable to load programs right now.');
+        }
+      } finally {
+        if (isMounted) {
+          setLoadingPrograms(false);
+        }
+      }
+    }
+
+    async function fetchAnnouncements() {
+      try {
+        const response = await fetch(`${API_BASE}/announcements/`);
+        if (!response.ok) {
+          throw new Error('Failed to load announcements');
+        }
+        const payload = await response.json();
+        if (isMounted) {
+          setAnnouncements(Array.isArray(payload.data) ? payload.data : []);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setAnnouncementsError('Unable to load announcements right now.');
+        }
+      } finally {
+        if (isMounted) {
+          setLoadingAnnouncements(false);
+        }
+      }
+    }
+
+    fetchPrograms();
+    fetchAnnouncements();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="home-page">
       {/* Hero Section */}
@@ -159,54 +235,85 @@ export default function Home() {
             <p>A comprehensive curriculum designed to inspire and challenge every learner.</p>
           </div>
 
-          <div className="programs-grid">
-            <div className="program-card">
-              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=80" alt="Early Years" />
-              <div className="program-body">
-                <h3>Early Years</h3>
-                <p>A nurturing start for lifelong learners.</p>
-                <span className="age-tag">Ages 3–5</span>
-              </div>
-            </div>
+          {loadingPrograms && (
+            <p className="center">Loading programs...</p>
+          )}
 
-            <div className="program-card">
-              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80" alt="Primary School" />
-              <div className="program-body">
-                <h3>Primary School</h3>
-                <p>Building strong foundations for the future.</p>
-                <span className="age-tag">Grades 1–6</span>
-              </div>
-            </div>
+          {!loadingPrograms && programsError && (
+            <p className="center">{programsError}</p>
+          )}
 
-            <div className="program-card">
-              <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=500&q=80" alt="Secondary School" />
-              <div className="program-body">
-                <h3>Secondary School</h3>
-                <p>Encouraging curiosity, leadership, and critical thinking.</p>
-                <span className="age-tag">Grades 7–12</span>
-              </div>
+          {!loadingPrograms && !programsError && (
+            <div className="programs-grid">
+              {programs.map((program) => (
+                <div className="program-card" key={program.id}>
+                  <img src={program.image_url} alt={program.title} />
+                  <div className="program-body">
+                    <h3>{program.title}</h3>
+                    <p>{program.description}</p>
+                    <span className="age-tag">{program.age_group}</span>
+                  </div>
+                </div>
+              ))}
             </div>
+          )}
+        </div>
+      </section>
 
-            <div className="program-card">
-              <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=500&q=80" alt="Co-Curricular" />
-              <div className="program-body">
-                <h3>Co-Curricular</h3>
-                <p>Explore sports, arts, and STEM beyond the classroom.</p>
-                <span className="age-tag">Clubs &amp; Activities</span>
-              </div>
-            </div>
+      {/* News & Upcoming Events Section */}
+      <section className="section announcements-section">
+        <div className="container">
+          <div className="section-header center">
+            <span className="eyebrow">CAMPUS UPDATES</span>
+            <h2 className="section-title">News &amp; Upcoming Events</h2>
+            <p>Stay informed about admissions timelines, academic milestones, and upcoming school events.</p>
           </div>
+
+          {loadingAnnouncements && (
+            <p className="center">Loading updates...</p>
+          )}
+
+          {!loadingAnnouncements && announcementsError && (
+            <p className="center">{announcementsError}</p>
+          )}
+
+          {!loadingAnnouncements && !announcementsError && announcements.length === 0 && (
+            <p className="center">No announcements published at the moment.</p>
+          )}
+
+          {!loadingAnnouncements && !announcementsError && announcements.length > 0 && (
+            <div className="announcements-grid">
+              {announcements.map((item) => {
+                const displayDate = formatDisplayDate(item.event_date || item.published_at);
+                return (
+                  <article className={`announcement-card ${item.category}`} key={item.id}>
+                    <div className="announcement-meta">
+                      <span className="announcement-badge">{item.category_display}</span>
+                      {displayDate && (
+                        <span className="announcement-date">
+                          <Calendar size={14} />
+                          {displayDate}
+                        </span>
+                      )}
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Admissions Callout Banner */}
       <section className="section admissions-banner">
         <div className="container admissions-grid">
-         <img
-  src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
-  alt="Students smiling and learning together"
-  className="admissions-img"
-/>
+          <img
+            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+            alt="Students smiling and learning together"
+            className="admissions-img"
+          />
           <div className="admissions-content">
             <span className="eyebrow">ADMISSIONS</span>
             <h2 className="section-title">Begin Your Journey Toward a Bright Future</h2>

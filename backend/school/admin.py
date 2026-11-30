@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication
+from .models import NewsletterSubscriber, ContactMessage, AdmissionApplication, Program,Announcement
 
 admin.site.site_header = ""  # Removes "Django administration" text
 admin.site.site_title = "Greenfield Academy Portal"
@@ -37,3 +37,19 @@ class AdmissionApplicationAdmin(admin.ModelAdmin):
         'parent_email',
         'parent_phone',
     )
+
+
+@admin.register(Program)
+class ProgramAdmin(admin.ModelAdmin):
+    list_display = ('title', 'age_group', 'order', 'is_active')
+    list_editable = ('order', 'is_active')
+    list_filter = ('is_active',)
+    search_fields = ('title', 'description', 'age_group')
+
+
+@admin.register(Announcement)
+class AnnouncementAdmin(admin.ModelAdmin):
+    list_display = ('title', 'category', 'event_date', 'is_published', 'published_at')
+    list_editable = ('is_published',)
+    list_filter = ('category', 'is_published')
+    search_fields = ('title', 'summary')
