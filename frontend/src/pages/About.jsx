@@ -9,6 +9,8 @@ import {
   Users,
   ArrowRight,
 } from 'lucide-react';
+import { useEffect } from 'react';
+import { useSchool } from '../school/SchoolContext';
 
 const CORE_VALUES = [
   {
@@ -38,15 +40,17 @@ const CORE_VALUES = [
 ];
 
 export default function About() {
+  const school = useSchool();
+  useEffect(() => { document.title = `About ${school.name}`; }, [school.name]);
   return (
     <div className="about-page">
       {/* Page Header */}
       <section className="page">
         <div className="contact-header">
           <span className="eyebrow">OUR STORY &amp; HERITAGE</span>
-          <h1>About Greenfield Academy</h1>
+          <h1>About {school.name}</h1>
           <p>
-            Founded in 1998, Greenfield Academy nurtures critical thinking, moral integrity,
+            Founded in 1998, {school.name} nurtures critical thinking, moral integrity,
             and lifelong curiosity in a supportive learning community.
           </p>
         </div>
@@ -79,7 +83,7 @@ export default function About() {
           <div className="about-media">
             <img
               src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80"
-              alt="Greenfield Academy Campus"
+              alt={`${school.name} Campus`}
               className="campus-img"
             />
           </div>
@@ -169,7 +173,7 @@ export default function About() {
       <section className="section">
         <div className="container" style={{ textAlign: 'center', maxWidth: '720px' }}>
           <span className="eyebrow">NEXT STEPS</span>
-          <h2 className="section-title">Experience Greenfield Academy in Person</h2>
+          <h2 className="section-title">Experience {school.name} in Person</h2>
           <p style={{ margin: '0.75rem 0 1.75rem', color: 'var(--text-muted)' }}>
             Explore our classrooms, meet our faculty, or start your child&apos;s admissions
             application online today.

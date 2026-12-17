@@ -1,6 +1,7 @@
 import { useState } from 'react';
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api';
+import { useEffect } from 'react';
+import { useSchool } from '../school/SchoolContext';
+import { apiFetch } from '../api/client';
 
 const INITIAL_FORM = {
   student_full_name: '',
@@ -14,6 +15,8 @@ const INITIAL_FORM = {
 };
 
 export default function Admissions() {
+  const school = useSchool();
+  useEffect(() => { document.title = `Admissions | ${school.name}`; }, [school.name]);
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -30,32 +33,18 @@ export default function Admissions() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE}/applications/`, {
+      await apiFetch('/applications/', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: formData,
+        auth: false,
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setSubmitted(true);
-        setFormData(INITIAL_FORM);
-      } else {
-        const firstFieldError = data?.errors
-          ? Object.entries(data.errors)[0]
-          : null;
-        if (firstFieldError) {
-          const [field, messages] = firstFieldError;
-          setError(`${field}: ${messages[0]}`);
-        } else {
-          setError(data.message || 'Please check the application fields.');
-        }
-      }
-    } catch {
-      setError('Cannot connect to server. Check that Django is running.');
+      setSubmitted(true);
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      const firstFieldError = err.data?.errors ? Object.entries(err.data.errors)[0] : null;
+      setError(firstFieldError
+        ? `${firstFieldError[0]}: ${firstFieldError[1][0]}`
+        : err.data?.message || 'Cannot connect to server.');
     } finally {
       setLoading(false);
     }
@@ -65,10 +54,10 @@ export default function Admissions() {
     <section className="page">
       <div className="contact-header">
         <h1>Student Admissions</h1>
-        <p>
-          Apply to join Greenfield Academy. Complete the student and parent
+        {/* <p>
+          Apply to join {school.name}. Complete the student and parent
           details below and our admissions team will review your application.
-        </p>
+        </p> */}
       </div>
 
       {submitted ? (
@@ -121,15 +110,15 @@ export default function Admissions() {
             <option value="">Select Grade Applying For</option>
             <option value="PP1">PP1 (Pre-Primary 1)</option>
             <option value="PP2">PP2 (Pre-Primary 2)</option>
-            <option value="Grade 1">Grade 1</option>
-            <option value="Grade 2">Grade 2</option>
-            <option value="Grade 3">Grade 3</option>
-            <option value="Grade 4">Grade 4</option>
-            <option value="Grade 5">Grade 5</option>
-            <option value="Grade 6">Grade 6</option>
-            <option value="Grade 7">Grade 7 (Junior Secondary)</option>
-            <option value="Grade 8">Grade 8 (Junior Secondary)</option>
-            <option value="Grade 9">Grade 9 (Junior Secondary)</option>
+            <option value="GRADE_1">Grade 1</option>
+            <option value="GRADE_2">Grade 2</option>
+            <option value="GRADE_3">Grade 3</option>
+            <option value="GRADE_4">Grade 4</option>
+            <option value="GRADE_5">Grade 5</option>
+            <option value="GRADE_6">Grade 6</option>
+            <option value="GRADE_7">Grade 7 (Junior Secondary)</option>
+            <option value="GRADE_8">Grade 8 (Junior Secondary)</option>
+            <option value="GRADE_9">Grade 9 (Junior Secondary)</option>
           </select>
 
           <input

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api';
+import { apiFetch } from '../api/client';
 
 const INITIAL_FORM = {
   full_name: '',
@@ -28,28 +27,16 @@ export default function Contact() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE}/contact/`, {
+      await apiFetch('/contact/', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: formData,
+        auth: false,
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setSubmitted(true);
-        setFormData(INITIAL_FORM);
-      } else {
-        // Grab the first validation error from Django if available
-        const firstFieldError = data?.errors
-          ? Object.values(data.errors)[0]?.[0]
-          : null;
-        setError(firstFieldError || data.message || 'Please check your form fields.');
-      }
-    } catch {
-      setError('Cannot connect to server. Check that Django is running.');
+      setSubmitted(true);
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      const firstFieldError = err.data?.errors ? Object.values(err.data.errors)[0]?.[0] : null;
+      setError(firstFieldError || err.data?.message || 'Cannot connect to server.');
     } finally {
       setLoading(false);
     }

@@ -11,6 +11,84 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
+.login-card {
+  max-width: 420px;
+  margin: 3rem auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(15, 37, 68, 0.12);
+}
+
+.login-card form,
+.toolbar {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.login-card input,
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+.form-error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.assignment-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  color: #0f2544;
+  background: #fff;
+  text-decoration: none;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.results-table {
+  min-width: 820px;
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.results-table th,
+.results-table td {
+  border: 1px solid #dbe3ee;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.results-table input {
+  min-width: 90px;
+  max-width: 150px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.4rem;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -804,4 +882,675 @@ body {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+/* =========================================================
+   CBC STUDENT PORTAL & PRINTABLE REPORT FORM
+   ========================================================= */
+.portal-login-section,
+.portal-section,
+.report-page-wrapper {
+  background-color: var(--cream);
+  padding: 3.5rem 0 5rem;
+  min-height: 75vh;
+}
+
+.portal-login-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 8px;
+  padding: 2.5rem;
+  box-shadow: 0 12px 30px rgba(15, 37, 68, 0.08);
+}
+
+.portal-login-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.portal-badge-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.portal-login-header h1 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.portal-login-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.portal-login-form .form-group {
+  margin-bottom: 1.15rem;
+}
+
+.portal-login-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 0.85rem;
+  background: #fff;
+}
+
+.input-with-icon svg {
+  color: var(--text-muted);
+}
+
+.input-with-icon input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+}
+
+.portal-submit-btn {
+  width: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.portal-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.portal-alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.portal-demo-box {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.btn-link-gold {
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: underline;
+}
+
+/* Dashboard Toolbar & Cards */
+.portal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.portal-page-title {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 2rem;
+}
+
+.portal-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.period-selector-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  color: var(--navy);
+}
+
+.period-select {
+  border: none;
+  outline: none;
+  font-weight: 600;
+  color: var(--navy);
+  background: transparent;
+  font-size: 0.88rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-outline-navy {
+  background: #ffffff;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-outline-navy:hover {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.learner-bio-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 4px solid var(--gold);
+}
+
+.learner-bio-main {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.learner-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.learner-bio-main h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.learner-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.learner-bio-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+}
+
+.bio-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.text-success {
+  color: #4ade80;
+}
+
+/* CBC Rubric Cards & Badges */
+.rubric-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.rubric-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-left: 5px solid var(--navy);
+}
+
+.rubric-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.rubric-code-pill {
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.rubric-count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rubric-stat-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.rubric-stat-band {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.rubric-ee {
+  border-left-color: #15803d;
+}
+.rubric-ee .rubric-code-pill,
+.rubric-badge.rubric-ee {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rubric-me {
+  border-left-color: #1d4ed8;
+}
+.rubric-me .rubric-code-pill,
+.rubric-badge.rubric-me {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.rubric-ae {
+  border-left-color: #d97706;
+}
+.rubric-ae .rubric-code-pill,
+.rubric-badge.rubric-ae {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rubric-be {
+  border-left-color: #dc2626;
+}
+.rubric-be .rubric-code-pill,
+.rubric-badge.rubric-be {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.rubric-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Portal Cards & Longitudinal Progression */
+.portal-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.portal-card-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--navy);
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.portal-card-header p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.progression-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.progression-step {
+  text-align: left;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.progression-step:hover,
+.progression-step.active {
+  border-color: var(--navy);
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 37, 68, 0.08);
+}
+
+.progression-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.progression-grade {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.progression-term {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.progression-bar-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.progression-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.progression-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* Assessment Table */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.cbc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cbc-table th {
+  background: var(--navy);
+  color: #ffffff;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+.cbc-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.mono-code {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
+.remark-cell {
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.portal-remarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.remark-block {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+/* =========================================================
+   OFFICIAL PRINTABLE CBC REPORT FORM
+   ========================================================= */
+.report-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.official-report-sheet {
+  background: #ffffff;
+  border: 2px solid var(--navy);
+  padding: 2.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.report-letterhead {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-bottom: 3px double var(--navy);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.report-crest {
+  width: 64px;
+  height: 64px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.report-school-info {
+  flex: 1;
+}
+
+.report-school-info h1 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 1.65rem;
+  letter-spacing: 1px;
+}
+
+.report-motto {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.report-contact-line {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.report-banner {
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.8px;
+  padding: 0.35rem 0.75rem;
+  display: inline-block;
+}
+
+.report-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem 1rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 0.9rem 1rem;
+  font-size: 0.86rem;
+  margin-bottom: 1.25rem;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-bottom: 1rem;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #94a3b8;
+  padding: 0.55rem 0.65rem;
+}
+
+.report-table th {
+  background: var(--navy);
+  color: #ffffff;
+  text-align: left;
+}
+
+.report-table tfoot td {
+  background: #f1f5f9;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.report-rubric-key {
+  font-size: 0.78rem;
+  background: #fefce8;
+  border: 1px solid #fde047;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.report-remarks-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.report-box {
+  border: 1px solid #cbd5e1;
+  padding: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.report-box p {
+  margin-top: 0.3rem;
+  color: var(--text-dark);
+}
+
+.report-signoff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.sig-line {
+  border-top: 1px solid var(--navy);
+  padding-top: 0.35rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .report-page-wrapper {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .official-report-sheet {
+    box-shadow: none !important;
+    border: 1.5px solid #000000 !important;
+    max-width: 100% !important;
+    padding: 1.25rem !important;
+  }
 }

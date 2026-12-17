@@ -18,3 +18,8 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+school.env
+
+# Local backups and obsolete configuration
+backend/config/settings_old.py
+*.finance-backup

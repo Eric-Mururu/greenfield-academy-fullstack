@@ -11,8 +11,9 @@ import {
   ArrowRight,
   Calendar,
 } from 'lucide-react';
+import { useSchool } from '../school/SchoolContext';
+import { apiFetch } from '../api/client';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api';
 
 function formatDisplayDate(dateString) {
   if (!dateString) return '';
@@ -26,6 +27,8 @@ function formatDisplayDate(dateString) {
 }
 
 export default function Home() {
+  const school = useSchool();
+  useEffect(() => { document.title = school.name; }, [school.name]);
   const [programs, setPrograms] = useState([]);
   const [loadingPrograms, setLoadingPrograms] = useState(true);
   const [programsError, setProgramsError] = useState('');
@@ -39,11 +42,7 @@ export default function Home() {
 
     async function fetchPrograms() {
       try {
-        const response = await fetch(`${API_BASE}/programs/`);
-        if (!response.ok) {
-          throw new Error('Failed to load programs');
-        }
-        const payload = await response.json();
+        const payload = await apiFetch('/programs/', { auth: false });
         if (isMounted) {
           setPrograms(Array.isArray(payload.data) ? payload.data : []);
         }
@@ -60,11 +59,7 @@ export default function Home() {
 
     async function fetchAnnouncements() {
       try {
-        const response = await fetch(`${API_BASE}/announcements/`);
-        if (!response.ok) {
-          throw new Error('Failed to load announcements');
-        }
-        const payload = await response.json();
+        const payload = await apiFetch('/announcements/', { auth: false });
         if (isMounted) {
           setAnnouncements(Array.isArray(payload.data) ? payload.data : []);
         }
@@ -178,7 +173,7 @@ export default function Home() {
               Excellence in Education<br />Character for Life
             </h2>
             <p>
-              At Greenfield Academy, we believe in developing curious minds, strong values,
+              At {school.name}, we believe in developing curious minds, strong values,
               and confident individuals ready to make a difference in the world.
             </p>
             <Link to="/about" className="btn btn-navy icon-text">
@@ -195,7 +190,7 @@ export default function Home() {
           <div className="about-media">
             <img
               src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80"
-              alt="Greenfield Academy Campus"
+              alt={`${school.name} Campus`}
               className="campus-img"
             />
           </div>

@@ -1,13 +1,15 @@
 {% extends "admin/base.html" %}
 
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Greenfield Academy') }}{% endblock %}
+{% load school_profile %}
+{% school_profile as school %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ school.name|default:_('School') }}{% endblock %}
 
 {% block extrahead %}
 {{ block.super }}
 <style>
   :root {
-    --gf-navy: #0f2544;
-    --gf-navy-dark: #09182e;
+    --gf-navy: {{ school.primary_color|default:"#0f2544" }};
+    --gf-navy-dark: {{ school.primary_color|default:"#09182e" }};
     --gf-gold: #e0a82e;
     --gf-gold-hover: #c9931f;
   }

@@ -69,3 +69,82 @@ class AnnouncementSerializer(serializers.ModelSerializer):
             'event_date',
             'published_at',
         ]
+
+
+from .models import StudentProfile, LearningArea, AssessmentResult, TermReport
+
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.SerializerMethodField()
+    email = serializers.EmailField(source='user.email', read_only=True)
+    grade_display = serializers.CharField(source='get_current_grade_display', read_only=True)
+
+    class Meta:
+        model = StudentProfile
+        fields = [
+            'id',
+            'full_name',
+            'email',
+            'admission_number',
+            'upi_number',
+            'current_grade',
+            'grade_display',
+            'stream',
+            'guardian_name',
+            'guardian_phone',
+            'fee_balance',
+        ]
+
+    def get_full_name(self, obj):
+        return obj.user.get_full_name() or obj.user.username
+
+
+class AssessmentResultSerializer(serializers.ModelSerializer):
+    learning_area_name = serializers.CharField(source='learning_area.name', read_only=True)
+    learning_area_code = serializers.CharField(source='learning_area.code', read_only=True)
+    grade_display = serializers.CharField(source='get_grade_level_display', read_only=True)
+    term_display = serializers.CharField(source='get_term_display', read_only=True)
+    rubric_display = serializers.CharField(source='get_rubric_level_display', read_only=True)
+
+    class Meta:
+        model = AssessmentResult
+        fields = [
+            'id',
+            'learning_area_name',
+            'learning_area_code',
+            'grade_level',
+            'grade_display',
+            'academic_year',
+            'term',
+            'term_display',
+            'formative_score',
+            'summative_score',
+            'total_score',
+            'rubric_level',
+            'rubric_display',
+            'facilitator_remark',
+        ]
+
+
+class TermReportSerializer(serializers.ModelSerializer):
+    grade_display = serializers.CharField(source='get_grade_level_display', read_only=True)
+    term_display = serializers.CharField(source='get_term_display', read_only=True)
+
+    class Meta:
+        model = TermReport
+        fields = [
+            'id',
+            'grade_level',
+            'grade_display',
+            'academic_year',
+            'term',
+            'term_display',
+            'days_present',
+            'total_days',
+            'core_competencies_notes',
+            'co_curricular_notes',
+            'class_teacher_remark',
+            'headteacher_remark',
+            'closing_date',
+            'next_term_begins',
+        ]
