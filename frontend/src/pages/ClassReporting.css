@@ -1,0 +1,154 @@
+.class-report-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+
+.class-report-filters label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.class-report-filters input,
+.class-report-filters select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.class-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.class-report-printable {
+  background: #fff;
+}
+
+.class-report-header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.class-report-header h2,
+.class-report-header h3 {
+  color: var(--navy);
+}
+
+.class-report-header p {
+  color: var(--text-muted);
+}
+
+.class-report-learner {
+  break-before: page;
+  border-top: 2px solid var(--navy);
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+}
+
+.class-report-learner:first-child {
+  break-before: auto;
+}
+
+.class-report-learner h3 {
+  color: var(--navy);
+}
+
+.class-report-missing {
+  padding: 0.75rem;
+  border-left: 4px solid var(--gold);
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.class-report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.class-report-summary .finance-card {
+  min-width: 0;
+}
+
+.class-report-table {
+  min-width: 760px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.class-report-table th,
+.class-report-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.class-report-table th {
+  background: #f8fafc;
+  color: var(--navy);
+}
+
+@media (max-width: 430px) {
+  .class-report-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .class-report-actions .btn {
+    width: 100%;
+  }
+
+  .class-report-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .class-report-printable,
+  .class-report-printable * {
+    visibility: visible;
+  }
+
+  .class-report-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .class-report-printable .table-scroll {
+    overflow: visible;
+  }
+
+  .class-report-printable .class-report-table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .class-report-printable th,
+  .class-report-printable td {
+    overflow-wrap: anywhere;
+  }
+
+  .class-report-learner {
+    break-before: page;
+  }
+}

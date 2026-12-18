@@ -1,5 +1,8 @@
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
+from django.conf import settings
+from django.core.mail import send_mail
+from smtplib import SMTPException
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -145,6 +148,8 @@ class LogoutView(APIView):
 class PasswordResetRequestView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset'
 
     def post(self, request):
         identifier = (request.data.get('identifier') or '').strip()
@@ -157,12 +162,25 @@ class PasswordResetRequestView(APIView):
                 code=code,
                 expires_at=timezone.now() + timedelta(minutes=10),
             )
+            if user.email:
+                try:
+                    send_mail(
+                        'Password reset code',
+                        f'Your password reset code is {code}. It expires in 10 minutes.',
+                        settings.DEFAULT_FROM_EMAIL,
+                        [user.email],
+                        fail_silently=False,
+                    )
+                except (SMTPException, OSError):
+                    pass
         return Response({'message': 'If the account exists, a reset code has been sent.'})
 
 
 class PasswordResetConfirmView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset'
 
     def post(self, request):
         identifier = (request.data.get('identifier') or '').strip()

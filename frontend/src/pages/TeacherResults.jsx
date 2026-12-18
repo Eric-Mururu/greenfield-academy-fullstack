@@ -36,6 +36,7 @@ export default function TeacherResults() {
   const [success, setSuccess] = useState('');
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [rowErrors, setRowErrors] = useState({});
 
   useEffect(() => {
     apiFetch(`/teacher/results/?learning_area=${learningAreaId}&stream=${encodeURIComponent(stream)}&academic_year=${year}&term=${term}`)
@@ -72,6 +73,7 @@ export default function TeacherResults() {
     setDirty(true);
     setError('');
     setSuccess('');
+    setRowErrors((current) => ({ ...current, [studentId]: '' }));
 
     setDraft((current) => ({
       ...current,
@@ -132,6 +134,7 @@ export default function TeacherResults() {
     setSaving(true);
     setError('');
     setSuccess('');
+    setRowErrors({});
 
     try {
       const data = await apiFetch('/teacher/results/', {
@@ -154,6 +157,19 @@ export default function TeacherResults() {
       setDirty(false);
       setSuccess(data.message);
     } catch (err) {
+      const resultErrors = err.data?.errors?.results;
+      if (Array.isArray(resultErrors)) {
+        const mapped = {};
+        resultErrors.forEach((rowError, index) => {
+          const studentId = rows[index]?.[0];
+          if (studentId && rowError) {
+            mapped[studentId] = Object.values(rowError)
+              .flat()
+              .join(' ');
+          }
+        });
+        setRowErrors(mapped);
+      }
       setError(err.data?.message || 'Could not save results. Please check the scores.');
     } finally {
       setSaving(false);
@@ -263,6 +279,11 @@ export default function TeacherResults() {
                         update(row.student_id, 'facilitator_remark', e.target.value)
                       }
                     />
+                    {rowErrors[row.student_id] && (
+                      <span className="form-error">
+                        {rowErrors[row.student_id]}
+                      </span>
+                    )}
                   </td>
                 </tr>
               );

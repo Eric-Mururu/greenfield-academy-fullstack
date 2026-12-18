@@ -567,6 +567,13 @@ class InvoiceAdjustment(models.Model):
         on_delete=models.PROTECT,
         related_name='adjustments',
     )
+    invoice_line = models.OneToOneField(
+        InvoiceLine,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name='adjustment',
+    )
     adjustment_type = models.CharField(
         max_length=10,
         choices=AdjustmentType.choices,

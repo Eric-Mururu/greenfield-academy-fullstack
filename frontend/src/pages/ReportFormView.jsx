@@ -108,6 +108,7 @@ export default function ReportFormView() {
           </div>
 
           {/* Assessment Table */}
+          <div className="table-responsive">
           <table className="report-table">
             <thead>
               <tr>
@@ -143,6 +144,7 @@ export default function ReportFormView() {
               </tr>
             </tfoot>
           </table>
+          </div>
 
           {/* Rubric Key */}
           <div className="report-rubric-key">

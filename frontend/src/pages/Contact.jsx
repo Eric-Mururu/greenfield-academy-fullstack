@@ -57,6 +57,7 @@ export default function Contact() {
             type="text"
             name="full_name"
             placeholder="Full Name"
+            aria-label="Full name"
             value={formData.full_name}
             onChange={handleChange}
             disabled={loading}
@@ -66,6 +67,7 @@ export default function Contact() {
             type="email"
             name="email"
             placeholder="Email Address"
+            aria-label="Email address"
             value={formData.email}
             onChange={handleChange}
             disabled={loading}
@@ -75,6 +77,7 @@ export default function Contact() {
             type="tel"
             name="phone"
             placeholder="Phone Number (Optional)"
+            aria-label="Phone number"
             value={formData.phone}
             onChange={handleChange}
             disabled={loading}
@@ -83,6 +86,7 @@ export default function Contact() {
             type="text"
             name="subject"
             placeholder="Subject"
+            aria-label="Subject"
             value={formData.subject}
             onChange={handleChange}
             disabled={loading}
@@ -92,6 +96,7 @@ export default function Contact() {
             rows="4"
             name="message"
             placeholder="Your Message"
+            aria-label="Your message"
             value={formData.message}
             onChange={handleChange}
             disabled={loading}

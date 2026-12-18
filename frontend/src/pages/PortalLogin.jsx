@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useSchool } from '../school/SchoolContext';
 
@@ -44,6 +44,7 @@ export default function PortalLogin() {
           <button className="btn btn-primary" type="submit" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
+          <Link to="/password-reset">Forgot your password?</Link>
         </form>
       </div>
     </section>

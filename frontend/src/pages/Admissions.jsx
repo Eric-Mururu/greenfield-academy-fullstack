@@ -54,10 +54,10 @@ export default function Admissions() {
     <section className="page">
       <div className="contact-header">
         <h1>Student Admissions</h1>
-        {/* <p>
+        <p>
           Apply to join {school.name}. Complete the student and parent
           details below and our admissions team will review your application.
-        </p> */}
+        </p>
       </div>
 
       {submitted ? (
@@ -82,17 +82,19 @@ export default function Admissions() {
             type="text"
             name="student_full_name"
             placeholder="Student Full Name"
+            aria-label="Student full name"
             value={formData.student_full_name}
             onChange={handleChange}
             disabled={loading}
             required
           />
 
-          <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>
+          <label htmlFor="admission-date-of-birth" style={{ fontSize: '0.9rem', fontWeight: 500 }}>
             Date of Birth
           </label>
           <input
             type="date"
+            id="admission-date-of-birth"
             name="date_of_birth"
             value={formData.date_of_birth}
             onChange={handleChange}
@@ -102,6 +104,7 @@ export default function Admissions() {
 
           <select
             name="grade_applying_for"
+            aria-label="Grade applying for"
             value={formData.grade_applying_for}
             onChange={handleChange}
             disabled={loading}
@@ -125,6 +128,7 @@ export default function Admissions() {
             type="text"
             name="previous_school"
             placeholder="Previous School (Optional)"
+            aria-label="Previous school"
             value={formData.previous_school}
             onChange={handleChange}
             disabled={loading}
@@ -136,6 +140,7 @@ export default function Admissions() {
             type="text"
             name="parent_full_name"
             placeholder="Parent / Guardian Full Name"
+            aria-label="Parent or guardian full name"
             value={formData.parent_full_name}
             onChange={handleChange}
             disabled={loading}
@@ -146,6 +151,7 @@ export default function Admissions() {
             type="email"
             name="parent_email"
             placeholder="Parent / Guardian Email"
+            aria-label="Parent or guardian email"
             value={formData.parent_email}
             onChange={handleChange}
             disabled={loading}
@@ -156,6 +162,7 @@ export default function Admissions() {
             type="tel"
             name="parent_phone"
             placeholder="Parent / Guardian Phone (e.g. +254700000000)"
+            aria-label="Parent or guardian phone"
             value={formData.parent_phone}
             onChange={handleChange}
             disabled={loading}
@@ -166,6 +173,7 @@ export default function Admissions() {
             rows="4"
             name="notes"
             placeholder="Additional Notes or Special Needs (Optional)"
+            aria-label="Additional notes"
             value={formData.notes}
             onChange={handleChange}
             disabled={loading}

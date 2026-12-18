@@ -4,6 +4,8 @@ import { apiFetch } from '../api/client';
 export default function AdminSms() {
   const [message, setMessage] = useState('');
   const [target, setTarget] = useState('all');
+  const [gradeLevel, setGradeLevel] = useState('GRADE_7');
+  const [stream, setStream] = useState('East');
   const [logs, setLogs] = useState([]);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
@@ -16,7 +18,13 @@ export default function AdminSms() {
     setError('');
     setFeedback('');
     try {
-      const data = await apiFetch('/admin/sms/', { method: 'POST', body: { message, target } });
+      const body = { message, target };
+      if (target === 'grade') body.grade_level = gradeLevel;
+      if (target === 'class') {
+        body.grade_level = gradeLevel;
+        body.stream = stream;
+      }
+      const data = await apiFetch('/admin/sms/', { method: 'POST', body });
       setFeedback(data.message);
       const refreshed = await apiFetch('/admin/sms/');
       setLogs(refreshed.logs);
@@ -35,6 +43,18 @@ export default function AdminSms() {
           <option value="class">Selected class</option>
         </select>
       </label>
+      {target !== 'all' && (
+        <label>
+          Grade
+          <input value={gradeLevel} onChange={(e) => setGradeLevel(e.target.value)} />
+        </label>
+      )}
+      {target === 'class' && (
+        <label>
+          Stream
+          <input value={stream} onChange={(e) => setStream(e.target.value)} />
+        </label>
+      )}
       <label>Message<textarea value={message} onChange={(e) => setMessage(e.target.value)} /></label>
       {error && <p className="form-error">{error}</p>}
       {feedback && <p className="success-msg">{feedback}</p>}

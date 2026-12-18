@@ -44,16 +44,26 @@ def invoice_total(invoice):
         ZERO,
     )
 
-    charges = ZERO
-    credits = ZERO
+    charge_adjustments = sum(
+        (
+            adjustment.amount
+            for adjustment in invoice.adjustments.all()
+            if adjustment.adjustment_type == InvoiceAdjustment.AdjustmentType.CHARGE
+            and adjustment.invoice_line_id is None
+        ),
+        ZERO,
+    )
 
-    for adjustment in invoice.adjustments.all():
-        if adjustment.adjustment_type == InvoiceAdjustment.AdjustmentType.CHARGE:
-            charges += adjustment.amount
-        else:
-            credits += adjustment.amount
+    credits = sum(
+        (
+            adjustment.amount
+            for adjustment in invoice.adjustments.all()
+            if adjustment.adjustment_type == InvoiceAdjustment.AdjustmentType.CREDIT
+        ),
+        ZERO,
+    )
 
-    return lines_total + charges - credits
+    return lines_total + charge_adjustments - credits
 
 
 def line_paid(line):
@@ -68,8 +78,42 @@ def line_paid(line):
     )
 
 
+def line_credit(line):
+    """Calculate the credit applied to this line in allocation-priority order."""
+    invoice = line.invoice
+    remaining_credit = sum(
+        (
+            adjustment.amount
+            for adjustment in invoice.adjustments.all()
+            if adjustment.adjustment_type == InvoiceAdjustment.AdjustmentType.CREDIT
+        ),
+        ZERO,
+    )
+
+    ordered_lines = sorted(
+        invoice.lines.all(),
+        key=lambda item: (item.allocation_priority, item.id),
+    )
+
+    for invoice_line in ordered_lines:
+        outstanding = max(
+            invoice_line.amount - line_paid(invoice_line),
+            ZERO,
+        )
+        applied = min(remaining_credit, outstanding)
+        remaining_credit -= applied
+
+        if invoice_line.id == line.id:
+            return applied
+
+    return ZERO
+
+
 def line_balance(line):
-    return line.amount - line_paid(line)
+    return max(
+        line.amount - line_paid(line) - line_credit(line),
+        ZERO,
+    )
 
 
 def invoice_paid(invoice):
@@ -111,9 +155,9 @@ def sync_learner_balance(learner):
     )
 
     for invoice in invoices:
-        outstanding += invoice_balance(invoice)
+        outstanding += max(invoice_balance(invoice), ZERO)
 
-    learner.fee_balance = max(outstanding, ZERO)
+    learner.fee_balance = outstanding
     learner.save(update_fields=['fee_balance'])
 
     return learner.fee_balance

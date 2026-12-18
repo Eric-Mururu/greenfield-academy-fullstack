@@ -12,6 +12,11 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
+import { useSchool } from '../school/SchoolContext';
+import {
+  FinanceStatementSection,
+  ReceiptPrint,
+} from '../finance/FinanceCommon';
 
 const RUBRIC_META = {
   EE: { label: 'Exceeding Expectations', band: '80% – 100%', className: 'rubric-ee' },
@@ -22,11 +27,15 @@ const RUBRIC_META = {
 
 export default function PortalDashboard() {
   const { logout } = useAuth();
+  const school = useSchool();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [selectedPeriodKey, setSelectedPeriodKey] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [finance, setFinance] = useState(null);
+  const [financeError, setFinanceError] = useState('');
+  const [selectedPayment, setSelectedPayment] = useState(null);
 
   const fetchDashboard = useCallback(
     async (periodParams = null) => {
@@ -59,6 +68,11 @@ export default function PortalDashboard() {
 
   useEffect(() => {
     fetchDashboard();
+    apiFetch('/fees/statement/')
+      .then(setFinance)
+      .catch((err) =>
+        setFinanceError(err.data?.message || 'Could not load finance information.')
+      );
   }, [fetchDashboard]);
 
   const handlePeriodChange = (e) => {
@@ -73,12 +87,18 @@ export default function PortalDashboard() {
     navigate('/login');
   };
 
+  function printReceipt(payment) {
+    setSelectedPayment(payment);
+    setTimeout(() => window.print(), 0);
+  }
+
   if (loading && !data) {
     return (
       <section className="portal-section">
         <div className="container">
           <p className="portal-loading">Loading CBC learner profile and academic history...</p>
         </div>
+
       </section>
     );
   }
@@ -185,6 +205,13 @@ export default function PortalDashboard() {
             </div>
           </div>
         </div>
+
+        {financeError && <p className="form-error">{financeError}</p>}
+
+        <FinanceStatementSection
+          finance={finance}
+          onPrint={printReceipt}
+        />
 
         {/* CBC Rubric Summary Strip */}
         <div className="rubric-summary-grid">
@@ -354,6 +381,11 @@ export default function PortalDashboard() {
           </div>
         )}
       </div>
+      <ReceiptPrint
+        payment={selectedPayment}
+        learner={finance?.learner}
+        schoolName={school.name}
+      />
     </section>
   );
 }

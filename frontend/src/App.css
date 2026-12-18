@@ -768,6 +768,12 @@ body {
 
   .nav-links {
     gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-inner nav {
+    width: 100%;
   }
 }
 
@@ -1553,4 +1559,334 @@ body {
     max-width: 100% !important;
     padding: 1.25rem !important;
   }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .report-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 7pt;
+  }
+
+  .report-table th,
+  .report-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .report-meta-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .report-remarks-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-signoff-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
 }
+
+  /* Responsive system-wide layout */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: block;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  @media (max-width: 1023px) {
+    .nav-inner {
+      flex-wrap: wrap;
+    }
+
+    .nav-menu {
+      flex: 1 1 520px;
+    }
+
+    .nav-links {
+      justify-content: center;
+    }
+
+    .portal-toolbar {
+      align-items: stretch;
+    }
+
+    .portal-toolbar-actions {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding-inline: 1rem;
+    }
+
+    .nav-inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      overflow-wrap: anywhere;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: none;
+      flex: 1 0 100%;
+      width: 100%;
+    }
+
+    .nav-menu-open {
+      display: block;
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 0.75rem;
+      width: 100%;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .nav-apply {
+      width: 100%;
+      text-align: center;
+    }
+
+    .page {
+      padding: 2rem 1rem;
+    }
+
+    .page h1 {
+      font-size: 1.85rem;
+    }
+
+    .contact-form,
+    .login-card {
+      padding: 1.25rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .portal-toolbar,
+    .portal-toolbar-actions,
+    .report-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .portal-toolbar-actions .btn,
+    .period-selector-wrap {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .period-select {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .learner-bio-card {
+      padding: 1.25rem;
+    }
+
+    .learner-bio-main {
+      align-items: flex-start;
+    }
+
+    .learner-meta-row {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .portal-card {
+      padding: 1.1rem;
+    }
+
+    .portal-remarks-grid,
+    .report-remarks-section,
+    .report-signoff-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .report-meta-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .official-report-sheet {
+      padding: 1.25rem;
+    }
+
+    .report-letterhead {
+      align-items: flex-start;
+    }
+
+    .report-school-info h1 {
+      font-size: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .report-table {
+      min-width: 760px;
+    }
+
+    .report-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .container {
+      padding-inline: 0.75rem;
+    }
+
+    .brand-crest {
+      width: 36px;
+      height: 40px;
+    }
+
+    .brand-name {
+      font-size: 0.9rem;
+    }
+
+    .brand-sub {
+      font-size: 0.55rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      grid-template-columns: 1fr;
+    }
+
+    .page {
+      padding: 1.5rem 0.75rem;
+    }
+
+    .page h1 {
+      font-size: 1.65rem;
+    }
+
+    .hero-section,
+    .section {
+      padding: 2.5rem 0;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-actions,
+    .mini-stats {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn,
+    .mini-stats > div {
+      width: 100%;
+      text-align: center;
+    }
+
+    .assignment-grid,
+    .finance-grid,
+    .finance-form-grid,
+    .rubric-summary-grid,
+    .progression-timeline {
+      grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+      width: 100%;
+      border-radius: 4px;
+      min-height: 42px;
+    }
+
+    .report-meta-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .report-letterhead {
+      flex-direction: column;
+    }
+
+    .report-crest {
+      width: 52px;
+      height: 52px;
+    }
+
+    .official-report-sheet {
+      padding: 1rem;
+    }
+
+    .results-table,
+    .finance-table {
+      min-width: 720px;
+    }
+
+    .table-scroll {
+      margin-inline: -0.25rem;
+      width: calc(100% + 0.5rem);
+    }
+  }

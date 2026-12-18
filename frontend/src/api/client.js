@@ -8,7 +8,10 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiFetch(path, { method = 'GET', body, auth = true } = {}) {
+export async function apiFetch(
+  path,
+  { method = 'GET', body, auth = true, responseType = 'json' } = {}
+) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const token = localStorage.getItem('school_token');
@@ -18,8 +21,11 @@ export async function apiFetch(path, { method = 'GET', body, auth = true } = {})
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
-  const data = await response.json().catch(() => ({}));
-  if (response.status === 401) {
+  const data = responseType === 'blob' && response.ok
+    ? await response.blob()
+    : await response.json().catch(() => ({}));
+
+  if (response.status === 401 && auth) {
     localStorage.removeItem('school_token');
     window.location.assign('/login');
   }

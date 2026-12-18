@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../api/client';
 import { useSchool } from '../school/SchoolContext';
+import { Link } from 'react-router-dom';
 
 export default function AdminHome() {
   const school = useSchool();
@@ -57,6 +58,37 @@ export default function AdminHome() {
           Open Django admin
         </a>
       </p>
+
+      <div className="finance-grid">
+        <Link className="finance-card" to="/admin-home/directory">
+          <strong>School directory</strong>
+          <span>Students, parents, staff, classes and learning areas.</span>
+        </Link>
+        <Link className="finance-card" to="/admin-home/admissions">
+          <strong>Admissions</strong>
+          <span>Review and convert applications.</span>
+        </Link>
+        <Link className="finance-card" to="/admin-home/sms">
+          <strong>SMS</strong>
+          <span>Send parent notifications and review logs.</span>
+        </Link>
+        <Link className="finance-card" to="/admin-home/class-lists">
+          <strong>Class Lists</strong>
+          <span>Generate active learner lists for printing and PDF download.</span>
+        </Link>
+        <Link className="finance-card" to="/admin-home/bulk-report-forms">
+          <strong>Bulk Report Forms</strong>
+          <span>Generate published report forms for an entire class.</span>
+        </Link>
+        <Link className="finance-card" to="/staff/class-fee-report">
+          <strong>Class Fee Reports</strong>
+          <span>Review class invoices, payments and outstanding balances.</span>
+        </Link>
+        <Link className="finance-card" to="/staff">
+          <strong>Finance</strong>
+          <span>Fee structures, invoices, payments and receipts.</span>
+        </Link>
+      </div>
 
       <h2>Publish results</h2>
 
