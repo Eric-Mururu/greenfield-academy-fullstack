@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -7,18 +8,27 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      SECRET_KEY: 'ci-test-only-secret-key-not-for-production'
+      DEBUG: 'False'
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
+
       - run: cd backend && python -m pip install -r requirements.txt
       - run: cd backend && python manage.py check
       - run: cd backend && python manage.py makemigrations --check
       - run: cd backend && python manage.py test
+
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+
       - run: cd frontend && npm ci
       - run: cd frontend && npm run lint
       - run: cd frontend && npm run build
